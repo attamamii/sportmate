@@ -3,6 +3,9 @@
     <p class="text-xs font-bold uppercase tracking-widest text-[#15803D]">Daftar sesi main</p>
     <h1 class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight">Mau ikut yang mana?</h1>
     <p class="mt-2 text-sm text-[#152219]/60 max-w-xl">Ada {{ filtered.length }} sesi buka minggu ini. Ketik buat nyari, atau pencet salah satu olahraganya.</p>
+    <p v-if="sessionsStatus === 'error'" class="mt-3 text-xs font-semibold text-orange-800 bg-orange-100 rounded-2xl px-4 py-3 max-w-xl">
+      <i class="fa-solid fa-triangle-exclamation mr-1"></i>Gagal memuat data live, sementara menampilkan data contoh. Cek koneksi atau kredensial Supabase.
+    </p>
 
     <div class="mt-6 flex flex-col sm:flex-row gap-2">
       <div class="flex items-center gap-2 flex-1 bg-[#EDF2E7] rounded-full px-5 shadow-sm focus-within:ring-2 focus-within:ring-[#15803D]/40 transition-shadow">
@@ -74,7 +77,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import SessionCard from '../components/SessionCard.vue'
 import { sports } from '../data/sessions'
-import { sessions } from '../data/store'
+import { sessions, sessionsStatus } from '../data/store'
 
 const route = useRoute()
 const q = ref('')

@@ -73,7 +73,7 @@
             <h3 class="mt-4 text-xl font-extrabold">Slot aman, {{ firstName }}!</h3>
             <p class="mt-2 text-sm text-[#152219]/60 leading-relaxed">
               Sampai ketemu <strong>{{ session.day }}, {{ session.time }}</strong> di {{ session.location }}.
-              Link grup WA udah dikirim ke nomor kamu. Jangan lupa bawa semangat (dan air minum).
+              Admin bakal konfirmasi lewat WA ke nomor kamu, jangan lupa bawa semangat (dan air minum).
             </p>
             <p v-if="demoMode" class="mt-3 text-[11px] font-semibold text-orange-700 bg-orange-100 rounded-xl px-3 py-2">
               <i class="fa-solid fa-circle-info mr-1"></i>Mode demo: data belum tersimpan ke database. Isi kredensial Supabase di file .env untuk mengaktifkan.
