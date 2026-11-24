@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Tailwind v4 memindai file sumber secara otomatis, tapi daftar eksplisit ini
+   menjamin semua kelas di template ikut ter-generate saat build. */
+@source "../index.html";
+@source "./**/*.{vue,js}";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: #F4F6F1;
+  color: #152219;
+}
+
+::selection {
+  background: #BEF264;
+  color: #152219;
+}
+
+.ease-sport {
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.field-lines {
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(190, 242, 100, .35), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(22, 163, 74, .22), transparent 45%);
+}
+
+.stripe-bg {
+  background-image: repeating-linear-gradient(-55deg, rgba(255, 255, 255, .06) 0 14px, transparent 14px 28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

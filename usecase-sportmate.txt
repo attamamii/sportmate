@@ -1,0 +1,347 @@
+================================================================
+USE CASE WEBSITE SPORTMATE - CARI TEMAN OLAHRAGA
+================================================================
+Website : SportMate — Cari Teman Olahraga
+URL     : https://d40f0i1kobzmq.space.minimax.io
+Versi   : 1.0.0 (Vue 3 + Vue Router + Vite)
+Tanggal : 13 Oktober 2026
+----------------------------------------------------------------
+
+1. DESKRIPSI UMUM SISTEM
+----------------------------------------------------------------
+SportMate adalah platform web untuk menemukan teman olahraga
+dengan jadwal yang sama. Pengguna dapat mencari dan memfilter
+sesi main bareng (futsal, badminton, lari, basket, voli,
+sepeda, renang, tenis meja, yoga), melihat detail sesi
+(jadwal, lokasi, kuota, iuran, koordinator, catatan),
+mendaftar ikut sesi lewat form, membagikan sesi ke teman,
+membaca cara kerja / testimoni / FAQ, mengenal tim lewat
+halaman Tentang, dan menghubungi admin lewat halaman Kontak.
+
+2. DAFTAR AKTOR
+----------------------------------------------------------------
+No  | Aktor            | Keterangan
+----|------------------|-------------------------------------------
+A1  | Pengunjung       | Siapa pun yang membuka website, belum
+    | (Guest)          | tentu mendaftar sesi apa pun.
+A2  | Calon Peserta    | Pengunjung yang ingin ikut sebuah sesi
+    |                  | main (mengisi form pendaftaran).
+A3  | Peserta Terdaftar| Calon peserta yang berhasil mengamankan
+    |                  | slot (mendapat konfirmasi + info grup WA).
+A4  | Admin SportMate  | Tim pengelola (Dika, Rani, Yoga, Sinta)
+    |                  | yang menerima pesan kontak dan mengelola
+    |                  | sesi (di luar sistem / manual).
+
+Catatan: website ini tidak memiliki login. Semua fitur dapat
+dipakai langsung oleh Pengunjung tanpa akun.
+
+3. DAFTAR USE CASE (RINGKASAN)
+----------------------------------------------------------------
+Kode    | Nama Use Case                  | Aktor      | Halaman
+--------|--------------------------------|------------|----------------
+UC-01   | Melihat Beranda                | A1         | Beranda (/)
+UC-02   | Mencari Sesi via Hero Search   | A1         | Beranda
+UC-03   | Menjelajah Kategori Olahraga   | A1         | Beranda
+UC-04   | Melihat Sesi Unggulan          | A1         | Beranda
+UC-05   | Membaca Cara Kerja             | A1         | Beranda
+UC-06   | Membaca Testimoni              | A1         | Beranda
+UC-07   | Membaca FAQ                    | A1         | Beranda
+UC-08   | Mencari & Memfilter Sesi       | A1         | Cari (/cari-lawan)
+UC-09   | Melihat Detail Sesi            | A1         | Detail (/detail/:id)
+UC-10   | Mendaftar / Ikut Sesi          | A2         | Detail (modal)
+UC-11   | Membagikan Sesi ke Teman       | A1         | Detail
+UC-12   | Melihat Sesi Lain yang Mirip   | A1         | Detail
+UC-13   | Melihat Halaman Tentang        | A1         | Tentang (/tentang)
+UC-14   | Menghubungi Admin via Kanal    | A1         | Kontak (/kontak)
+UC-15   | Mengirim Pesan via Form Kontak | A1         | Kontak
+UC-16   | Navigasi via Header & Footer   | A1         | Semua halaman
+
+4. DETAIL ALUR TIAP USE CASE
+----------------------------------------------------------------
+
+--- UC-01 : Melihat Beranda ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Membuka halaman utama dan melihat ringkasan
+                seluruh layanan.
+Prekondisi    : Pengguna membuka URL website.
+Alur utama    :
+  1. Sistem menampilkan hero ("Mager olahraga sendirian?
+     Cari temannya di sini.") + statistik (2.400+ member,
+     128 sesi/minggu, 8 cabang olahraga).
+  2. Sistem menampilkan grid 8 cabang olahraga
+     (Futsal, Badminton, Lari, Basket, Voli, Sepeda,
+     Renang, Yoga) beserta jumlah sesi masing-masing.
+  3. Sistem menampilkan "Sesi yang slotnya cepet habis"
+     (6 sesi dengan tingkat keterisian tertinggi).
+  4. Sistem menampilkan cara kerja (3 langkah), testimoni
+     (3 testimoni member), FAQ (5 pertanyaan), dan banner
+     ajakan ("Besok sore mau ngapain?").
+Postkondisi   : Pengunjung memahami isi layanan.
+Alur alternatif: Jika koneksi CDN (Tailwind/FontAwesome/
+                font) gagal, tampilan bisa rusak sebagian.
+
+--- UC-02 : Mencari Sesi via Hero Search ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Mencari sesi langsung dari kolom pencarian
+                di hero beranda.
+Prekondisi    : Pengunjung berada di Beranda.
+Alur utama    :
+  1. Pengunjung mengetik kata kunci, misal "futsal tebet"
+     atau "lari pagi".
+  2. Pengunjung menekan tombol "Cari Sekarang" / Enter.
+  3. Sistem pindah ke halaman Cari (/cari-lawan?q=...)
+     dengan hasil yang sudah difilter sesuai kata kunci.
+Postkondisi   : Hasil pencarian tampil di halaman Cari.
+Alur alternatif:
+  2a. Jika kolom kosong dan tombol ditekan, sistem tetap
+      pindah ke halaman Cari tanpa filter (tampil semua).
+
+--- UC-03 : Menjelajah Kategori Olahraga ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Memilih salah satu cabang olahraga dari grid
+                di beranda untuk melihat sesi terkait.
+Prekondisi    : Pengunjung berada di Beranda.
+Alur utama    :
+  1. Pengunjung mengklik kartu olahraga (misal "Lari").
+  2. Sistem pindah ke halaman Cari dengan filter cabang
+     terisi otomatis (/cari-lawan?sport=Lari).
+  3. Sistem menampilkan hanya sesi cabang tersebut.
+Postkondisi   : Daftar sesi terfilter per cabang tampil.
+
+--- UC-04 : Melihat Sesi Unggulan ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Melihat kartu sesi populer di beranda.
+Prekondisi    : Pengunjung berada di Beranda.
+Alur utama    :
+  1. Sistem menampilkan kartu tiap sesi: ikon, sisa slot,
+     cabang + level, judul, lokasi, hari + jam, progress
+     kuota (misal 11/14 ikut), iuran per kedatangan.
+  2. Pengunjung mengklik tombol "Lihat" pada kartu.
+  3. Sistem pindah ke halaman Detail sesi tersebut.
+Postkondisi   : Pengunjung sampai di detail sesi pilihan.
+
+--- UC-05 : Membaca Cara Kerja ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Memahami 3 langkah memakai SportMate.
+Alur utama    :
+  1. Sistem menampilkan 3 langkah: (1) Cari yang cocok,
+     (2) Amankan slot kamu, (3) Datang & main.
+  2. Pengunjung membaca tanpa aksi lanjutan (informatif).
+Postkondisi   : Pengunjung paham alur pemakaian.
+
+--- UC-06 : Membaca Testimoni ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Membaca pengalaman member.
+Alur utama    :
+  1. Sistem menampilkan 3 testimoni (Rizky - futsal Tebet,
+     Dinda - lari GBK, Bagas - badminton Depok) berisi
+     nama, peran, dan kutipan cerita.
+Postkondisi   : Pengunjung mendapat bukti sosial layanan.
+
+--- UC-07 : Membaca FAQ ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Membuka-tutup daftar pertanyaan umum.
+Prekondisi    : Pengunjung berada di Beranda (bagian FAQ).
+Alur utama    :
+  1. Sistem menampilkan 5 pertanyaan (sistem bayar,
+     pemula, pembatalan, sesi campur, bikin sesi sendiri);
+     jawaban pertama terbuka secara default.
+  2. Pengunjung mengklik pertanyaan lain untuk membuka
+     jawabannya (satu jawaban terbuka dalam satu waktu;
+     klik ulang untuk menutup).
+Postkondisi   : Pengunjung mendapat jawaban atas keraguannya.
+
+--- UC-08 : Mencari & Memfilter Sesi ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Menemukan sesi yang cocok di halaman Cari
+                lewat kata kunci, filter cabang, dan
+                filter level.
+Prekondisi    : Pengunjung membuka halaman Cari.
+Alur utama    :
+  1. Sistem menampilkan hitungan sesi ("Ada X sesi buka
+     minggu ini") + kolom pencarian + dropdown level
+     (Semua level, Pemula, Santai, Menengah, Semua level)
+     + tombol filter cabang (Semua + 8 cabang).
+  2. Pengunjung mengetik kata kunci (dicocokkan ke judul,
+     cabang, lokasi, hari, dan nama koordinator).
+  3. Pengunjung memilih cabang dan/atau level.
+  4. Sistem langsung menyaring daftar kartu sesi setiap
+     ada perubahan filter.
+  5. Pengunjung mengklik "Lihat" untuk ke detail, atau
+     tombol hapus (X) untuk mengosongkan pencarian.
+Alur alternatif:
+  4a. Jika tidak ada yang cocok, sistem menampilkan status
+      kosong ("Yah, nggak ketemu…") + tombol "Tampilkan
+      semuanya" untuk mereset semua filter.
+Postkondisi   : Daftar sesi sesuai kriteria tampil.
+
+--- UC-09 : Melihat Detail Sesi ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Melihat informasi lengkap satu sesi main.
+Prekondisi    : Pengunjung membuka /detail/:id (dari kartu
+                sesi atau link langsung).
+Alur utama    :
+  1. Sistem menampilkan: label cabang + level + badge
+     "Tinggal X slot!" (jika sisa <= 3), judul, nama
+     koordinator, kotak info (Hari, Jam, Tempat, Iuran),
+     deskripsi suasana sesi, dan daftar catatan
+     ("Yang perlu kamu tau").
+  2. Sistem menampilkan panel kuota: jumlah ikut/kuota,
+     progress bar, iuran, jadwal, jam.
+  3. Sistem menampilkan tombol "Ikut Sesi Ini", tombol
+     "Ajakin Temen", dan catatan "Batal H-3 jam aman".
+Alur alternatif:
+  1a. Jika id tidak dikenal / sesi tutup, sistem
+      menampilkan "Waduh, sesinya nggak ketemu" +
+      tombol "Lihat sesi lain".
+Postkondisi   : Pengunjung mendapat seluruh info sesi.
+
+--- UC-10 : Mendaftar / Ikut Sesi ---
+Aktor         : Calon Peserta (A2)
+Deskripsi     : Mengamankan slot lewat form pendaftaran
+                (modal popup) di halaman detail.
+Prekondisi    : Pengunjung membuka halaman Detail sesi
+                yang masih ada sisa slot.
+Alur utama    :
+  1. Pengunjung mengklik "Ikut Sesi Ini".
+  2. Sistem membuka modal berisi ringkasan sesi (cabang,
+     hari, lokasi, jam, iuran) + form: Nama, Nomor WA,
+     Level main (Baru mulai/Lumayan bisa/Udah sering),
+     dan checkbox janji datang tepat waktu.
+  3. Pengunjung mengisi form dan menekan
+     "Amankan Slot Aku".
+  4. Sistem memvalidasi: nama min. 3 huruf; WA format
+     Indonesia (08... / +62..., 7-13 digit setelahnya);
+     level wajib dipilih; checkbox wajib dicentang.
+  5. Jika valid, sistem menampilkan layar sukses
+     ("Slot aman, {nama}!") berisi jadwal + lokasi +
+     info link grup WA dikirim ke nomor pengguna,
+     dan kuota "ikut" di halaman bertambah 1.
+Alur alternatif:
+  4a. Jika validasi gagal, sistem menampilkan pesan error
+      per field dan pendaftaran tidak diproses.
+  4b. Jika slot sudah habis (sisa 0), kuota tidak
+      bertambah.
+  1b. Pengunjung dapat menutup modal kapan pun via tombol
+      X, klik area gelap, atau tombol sukses.
+Postkondisi   : Calon peserta menjadi Peserta Terdaftar (A3).
+
+--- UC-11 : Membagikan Sesi ke Teman ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Menyalin/menyebar link sesi.
+Prekondisi    : Pengunjung berada di halaman Detail sesi.
+Alur utama    :
+  1. Pengunjung mengklik "Ajakin Temen".
+  2. Sistem mengubah tombol menjadi "Link udah disalin!"
+     (ikon centang) selama 2 detik sebagai konfirmasi.
+Postkondisi   : Pengunjung dapat menempelkan link ke teman.
+
+--- UC-12 : Melihat Sesi Lain yang Mirip ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Menemukan alternatif dari halaman detail.
+Alur utama    :
+  1. Sistem menampilkan 2 kartu "Sesi lain yang mirip"
+     (diutamakan cabang yang sama, lalu cabang lain).
+  2. Pengunjung mengklik salah satunya dan pindah ke
+     halaman detail sesi tersebut.
+Postkondisi   : Pengunjung menjelajah sesi alternatif.
+
+--- UC-13 : Melihat Halaman Tentang ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Mengenal latar, nilai, tim, dan misi
+                SportMate.
+Prekondisi    : Pengunjung membuka halaman Tentang.
+Alur utama    :
+  1. Sistem menampilkan cerita awal (grup futsal 2023
+     yang selalu kurang orang) + statistik (2.400+
+     member aktif, 128 sesi/minggu, 14 kota).
+  2. Sistem menampilkan 3 nilai (Semua boleh ikut,
+     Harga apa adanya, Aman & sopan).
+  3. Sistem menampilkan 4 profil tim (Dika, Rani, Yoga,
+     Sinta) + 3 poin misi + tombol "Ikut main bareng"
+     menuju halaman Cari.
+Postkondisi   : Pengunjung mengenal organisasi.
+
+--- UC-14 : Menghubungi Admin via Kanal ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Menghubungi admin lewat kanal yang tersedia.
+Prekondisi    : Pengunjung membuka halaman Kontak.
+Alur utama    :
+  1. Sistem menampilkan 3 kanal: WhatsApp admin
+     (0812-3456-7890), Email (halo@sportmate.id),
+     Instagram (@sportmate.id) + kotak info jam respon
+     (Senin–Sabtu 09.00–21.00).
+  2. Pengunjung mengklik salah satu kanal untuk membuka
+     aplikasi tujuan (WA/IG) atau email client.
+Postkondisi   : Komunikasi lanjutan terjadi di luar website.
+
+--- UC-15 : Mengirim Pesan via Form Kontak ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Mengirim pesan (tanya jadwal, usul sesi baru,
+                kendala daftar, kerja sama) lewat form.
+Prekondisi    : Pengunjung membuka halaman Kontak.
+Alur utama    :
+  1. Pengunjung mengisi Nama, Email, Keperluan (dropdown
+     5 pilihan), dan Pesan.
+  2. Pengunjung menekan "Kirim Pesan".
+  3. Sistem memvalidasi: nama min. 3 huruf; email format
+     valid; keperluan wajib dipilih; pesan min. 10
+     karakter.
+  4. Jika valid, sistem menampilkan layar sukses
+     ("Pesan kekirim, {nama}!") berisi ringkasan topik +
+     alamat email balasan + tombol "Kirim pesan lain"
+     untuk mengulang.
+Alur alternatif:
+  3a. Jika validasi gagal, sistem menampilkan pesan error
+      per field dan pesan tidak dikirim.
+Postkondisi   : Pesan diterima tim (simulasi front-end;
+                balasan dijanjikan via email maks. besok).
+
+--- UC-16 : Navigasi via Header & Footer ---
+Aktor         : Pengunjung (A1)
+Deskripsi     : Berpindah halaman lewat navigasi global.
+Alur utama    :
+  1. Header (muncul di semua halaman) berisi logo +
+     menu: Beranda (/), Cari Sesi (/cari-lawan), Tentang
+     (/tentang), Kontak (/kontak).
+  2. Footer berisi tautan singkat + info hak cipta.
+  3. Setiap pindah halaman, posisi scroll kembali ke atas
+     dan judul tab browser ikut berubah. URL tak dikenal
+     otomatis diarahkan ke Beranda.
+Postkondisi   : Pengunjung dapat menjelajah seluruh situs.
+
+5. KEBUTUHAN NON-FUNGSIONAL TERAMATI
+----------------------------------------------------------------
+- Responsif: layout menyesuaikan HP (1 kolom) dan desktop
+  (2-3 kolom); tombol CTA besar dan mudah disentuh.
+- Aksesibilitas: label tersembunyi untuk input, focus ring
+  pada tombol/filter, dialog modal dengan aria-modal,
+  menghormati preferensi reduced-motion.
+- Performa: SPA Vue (navigasi tanpa reload penuh), data sesi
+  statis di front-end, aset via CDN.
+- Batasan saat ini: tanpa login/autentikasi, tanpa database
+  (kuota & pesan hanya simulasi di browser dan hilang saat
+  refresh), pembayaran pay-per-play dilakukan manual di
+  lokasi, tombol share hanya simulasi salin link.
+
+6. CONTOH SKENARIO UJUNG-KE-UJUNG
+----------------------------------------------------------------
+Skenario "Ikut lari pagi pertama kali":
+  1. Bimo membuka beranda, mengetik "lari pagi" di hero
+     search (UC-02).
+  2. Ia memfilter level "Semua level" di halaman Cari
+     (UC-08) dan membuka "Lari Pagi Keliling GBK" (UC-09).
+  3. Ia membaca deskripsi + catatan (gratis, titik kumpul
+     gate 7), lalu klik "Ikut Sesi Ini".
+  4. Ia mengisi nama, nomor WA, level "Baru mulai", dan
+     mencentang janji kehadiran (UC-10) hingga muncul
+     "Slot aman, Bimo!".
+  5. Ia menekan "Ajakin Temen" (UC-11) untuk mengajak
+     temannya ikut.
+  6. Masih ragu soal pemula, ia membaca FAQ "Kalau masih
+     pemula banget boleh ikut?" (UC-07).
+  7. Senin pagi ia datang ke Gate 7 GBK dan ikut lari.
+
+================================================================
+Akhir dokumen.
+================================================================

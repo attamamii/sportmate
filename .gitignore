@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# hasil build
+dist/
+dist-ssr/
+
+# environment (jangan pernah di-commit, isinya kredensial)
+.env
+.env.local
+.env.*.local
+
+# log & cache
+*.log
+npm-debug.log*
+.vite/
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

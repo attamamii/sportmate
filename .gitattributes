@@ -1,0 +1,5 @@
+# Normalisasi akhir baris supaya tidak muncul warning CRLF/LF tiap commit
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.svg text
