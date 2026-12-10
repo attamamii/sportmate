@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex flex-col">
+  <div class="flex min-h-screen flex-col bg-abyss text-ink">
     <AppHeader />
     <main class="flex-1">
       <router-view v-slot="{ Component }">
@@ -20,11 +20,3 @@ import { loadSessions } from './data/store'
 
 onMounted(() => loadSessions())
 </script>
-
-<style>
-.page-enter-active, .page-leave-active {
-  transition: opacity .25s ease, transform .25s ease;
-}
-.page-enter-from { opacity: 0; transform: translateY(10px); }
-.page-leave-to { opacity: 0; transform: translateY(-6px); }
-</style>

@@ -1,51 +1,53 @@
 <template>
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
-    <div class="relative overflow-hidden rounded-[28px] sm:rounded-[48px] bg-[#14532D] text-white field-lines shadow-lg">
-      <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-lime-300/25 blur-3xl" aria-hidden="true"></div>
-      <div class="absolute -bottom-28 right-0 w-96 h-96 rounded-full bg-orange-500/25 blur-3xl" aria-hidden="true"></div>
-      <div class="absolute inset-0 stripe-bg" aria-hidden="true"></div>
-      <!-- garis lapangan -->
-      <div class="absolute inset-6 sm:inset-10 border-2 border-white/15 rounded-[20px] sm:rounded-[32px] pointer-events-none" aria-hidden="true"></div>
-      <div class="absolute left-1/2 top-6 bottom-6 sm:top-10 sm:bottom-10 w-0.5 bg-white/15 pointer-events-none hidden sm:block" aria-hidden="true"></div>
-      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:w-40 sm:h-40 border-2 border-white/15 rounded-full pointer-events-none" aria-hidden="true"></div>
+  <section class="relative isolate overflow-hidden border-b border-line">
+    <div class="photo-frame absolute inset-0 -z-10">
+      <img
+        :src="heroPhoto"
+        alt="Suasana sesi olahraga bareng SportMate"
+        class="h-full w-full object-cover opacity-60"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/75 to-abyss/25"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_0%,rgba(63,224,197,0.20),transparent_55%)]"></div>
+    </div>
 
-      <div class="relative px-6 py-14 sm:px-14 sm:py-20 text-center max-w-3xl mx-auto">
-        <span class="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs font-bold text-lime-200">
-          <span class="w-2 h-2 rounded-full bg-lime-300 animate-pulse"></span>
-          128 sesi buka minggu ini di Jabodetabek
-        </span>
-        <h1 class="mt-5 font-extrabold tracking-tight leading-[1.05] text-4xl sm:text-6xl">
+    <div class="shell flex min-h-[620px] flex-col justify-end pb-14 pt-28 sm:min-h-[720px] sm:pb-20">
+      <div class="max-w-4xl">
+        <span class="text-xs font-medium text-ink-dim">Jabodetabek</span>
+
+        <h1 class="display mt-6 text-[3.25rem] sm:text-7xl lg:text-[90px]">
           Mager olahraga<br />sendirian?
-          <span class="block text-lime-300">Cari temannya di sini.</span>
+          <span class="block text-mint">Cari temannya di sini.</span>
         </h1>
-        <p class="mt-5 text-base sm:text-lg text-white/70 leading-relaxed max-w-xl mx-auto">
+
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
           SportMate nemuin kamu orang-orang yang mainnya sama dan jadwalnya nyambung. Futsal, badminton, lari, sampai yoga — tinggal pilih, daftar, datang.
         </p>
 
-        <form @submit.prevent="emit('search', keyword)" class="mt-8 flex flex-col sm:flex-row gap-2 max-w-xl mx-auto bg-white/10 border border-white/15 backdrop-blur-sm rounded-[24px] sm:rounded-full p-2">
+        <form
+          @submit.prevent="emit('search', keyword)"
+          class="mt-8 flex w-full max-w-xl flex-col gap-2 rounded-[28px] border border-line bg-abyss/70 p-2 backdrop-blur sm:flex-row sm:rounded-full"
+        >
           <label class="sr-only" for="hero-search">Cari olahraga atau lokasi</label>
-          <div class="flex items-center gap-2 flex-1 px-4">
-            <i class="fa-solid fa-magnifying-glass text-lime-300"></i>
+          <div class="flex flex-1 items-center gap-3 px-4">
+            <i class="fa-solid fa-magnifying-glass text-mint"></i>
             <input
               id="hero-search"
               v-model="keyword"
               type="text"
               placeholder="Coba ketik “futsal tebet” atau “lari pagi”…"
-              class="w-full h-12 bg-transparent outline-none text-sm font-medium placeholder:text-white/40 text-white"
+              class="h-12 w-full bg-transparent text-sm font-medium text-ink outline-none placeholder:text-ink-dim/60"
             />
           </div>
-          <button
-            type="submit"
-            class="h-12 px-7 rounded-2xl sm:rounded-full bg-lime-300 text-[#152219] text-sm font-extrabold hover:bg-lime-200 hover:shadow-md active:scale-95 transition-all duration-300"
-          >
-            Cari Sekarang
+          <button type="submit" class="btn-primary h-12 shrink-0">
+            Cari Sekarang <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </form>
 
-        <div class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
-          <div v-for="s in stats" :key="s.label" class="flex items-center gap-2.5">
-            <span class="font-extrabold text-xl text-lime-300">{{ s.value }}</span>
-            <span class="text-white/60 font-medium text-left leading-tight">{{ s.label }}</span>
+        <div class="mt-10 grid max-w-2xl grid-cols-3 gap-4 border-t border-line pt-6">
+          <div v-for="s in stats" :key="s.label">
+            <p class="text-2xl font-extrabold text-mint sm:text-3xl">{{ s.value }}</p>
+            <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-dim sm:text-[11px]">{{ s.label }}</p>
           </div>
         </div>
       </div>
@@ -55,13 +57,14 @@
 
 <script setup>
 import { ref } from 'vue'
+import { heroPhoto } from '../data/photos'
 
 const emit = defineEmits(['search'])
 const keyword = ref('')
 
 const stats = [
-  { value: '2.400+', label: 'member\naktif' },
+  { value: '2.400+', label: 'member aktif' },
   { value: '128', label: 'sesi / minggu' },
-  { value: '8', label: 'cabang\nolahraga' }
+  { value: '8', label: 'cabang olahraga' }
 ]
 </script>

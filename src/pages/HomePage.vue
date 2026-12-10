@@ -4,47 +4,90 @@
 
     <SportGrid @pick="goPick" />
 
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-14 sm:mt-20">
-      <div class="flex items-end justify-between gap-4 mb-5">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-[#15803D]">Lagi rame minggu ini</p>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight">Sesi yang slotnya cepet habis</h2>
+    <!-- Edgeless photo gallery -->
+    <section class="border-b border-line">
+      <div class="shell py-16 sm:py-24">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow">Arena pilihan</p>
+            <h2 class="display mt-3 max-w-2xl text-3xl sm:text-5xl">Delapan cabang. Satu lingkaran baru.</h2>
+          </div>
+          <RouterLink to="/cari-lawan" class="hidden items-center gap-2 text-sm font-bold text-mint transition-all hover:gap-3 sm:inline-flex">
+            Jelajahi semua <i class="fa-solid fa-arrow-right text-xs"></i>
+          </RouterLink>
         </div>
-        <RouterLink to="/cari-lawan" class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-[#14532D] hover:gap-3 transition-all">
-          Lihat semua <i class="fa-solid fa-arrow-right"></i>
+
+        <div class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <RouterLink
+            v-for="(g, i) in gallery"
+            :key="g"
+            :to="{ path: '/cari-lawan', query: { sport: g } }"
+            class="photo-frame group relative aspect-[3/4] overflow-hidden rounded-lg border border-line"
+          >
+            <img
+              :src="sportPhoto(g, 700)"
+              :alt="'Sesi ' + g"
+              class="h-full w-full object-cover opacity-70 transition-all duration-500 group-hover:scale-105 group-hover:opacity-95"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/25 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-mint">0{{ i + 1 }}</p>
+              <p class="mt-1 text-lg font-extrabold sm:text-xl">{{ g }}</p>
+              <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-dim transition-colors group-hover:text-mint">
+                Cari sesi <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </span>
+            </div>
+          </RouterLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured sessions -->
+    <section class="border-b border-line">
+      <div class="shell py-16 sm:py-24">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow">Lagi rame minggu ini</p>
+            <h2 class="display mt-3 text-3xl sm:text-5xl">Sesi yang slotnya cepet habis</h2>
+          </div>
+          <RouterLink to="/cari-lawan" class="hidden items-center gap-2 text-sm font-bold text-mint transition-all hover:gap-3 sm:inline-flex">
+            Lihat semua <i class="fa-solid fa-arrow-right text-xs"></i>
+          </RouterLink>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <SessionCard v-for="s in featured" :key="s.id" :session="s" />
+        </div>
+
+        <RouterLink to="/cari-lawan" class="btn-ghost mt-6 w-full sm:hidden">
+          Lihat semua sesi <i class="fa-solid fa-arrow-right text-xs"></i>
         </RouterLink>
       </div>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <SessionCard v-for="s in featured" :key="s.id" :session="s" />
-      </div>
-      <RouterLink to="/cari-lawan"
-        class="sm:hidden mt-4 flex items-center justify-center gap-2 h-12 rounded-full bg-[#14532D] text-white text-sm font-bold active:scale-95 transition-transform">
-        Lihat semua sesi <i class="fa-solid fa-arrow-right"></i>
-      </RouterLink>
     </section>
 
     <HowItWorks />
     <TestimonialList />
     <FaqAccordion />
 
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-14 sm:mt-20">
-      <div class="relative overflow-hidden rounded-[28px] sm:rounded-[40px] bg-lime-300 p-8 sm:p-14 text-center shadow-lg">
-        <div class="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-white/40 blur-3xl" aria-hidden="true"></div>
-        <div class="absolute -bottom-20 -right-10 w-72 h-72 rounded-full bg-[#14532D]/15 blur-3xl" aria-hidden="true"></div>
-        <i class="fa-solid fa-volleyball text-5xl text-[#14532D]" aria-hidden="true"></i>
-        <h2 class="relative mt-4 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#152219]">
+    <!-- Accent closing banner -->
+    <section class="bg-mint text-abyss">
+      <div class="shell py-16 text-center sm:py-24">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-abyss/60">Jangan cuma di-add ke wishlist</p>
+        <h2 class="display mx-auto mt-4 max-w-3xl text-4xl sm:text-6xl lg:text-7xl">
           Besok sore mau ngapain?<br />Mending keringatan bareng.
         </h2>
-        <p class="relative mt-3 text-sm sm:text-base font-medium text-[#152219]/65 max-w-md mx-auto">
+        <p class="mx-auto mt-5 max-w-md text-sm font-medium leading-relaxed text-abyss/70">
           Pilih sesinya sekarang, besok tinggal datang. Kalau nggak cocok ya tinggal coba sesi lain — gampang kan.
         </p>
-        <div class="relative mt-6 flex flex-col sm:flex-row justify-center gap-2">
-          <RouterLink to="/cari-lawan"
-            class="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full bg-[#14532D] text-white text-sm font-extrabold hover:shadow-lg hover:bg-[#0C3B21] active:scale-95 transition-all duration-300">
-            <i class="fa-solid fa-magnifying-glass"></i> Cari Sesi Main
+        <div class="mt-7 flex flex-col justify-center gap-2 sm:flex-row">
+          <RouterLink to="/cari-lawan" class="btn-dark">
+            Cari Sesi Main <i class="fa-solid fa-arrow-right text-xs"></i>
           </RouterLink>
-          <RouterLink to="/tentang"
-            class="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full border-2 border-[#14532D]/25 text-[#14532D] text-sm font-extrabold hover:bg-[#14532D]/5 active:scale-95 transition-all duration-300">
+          <RouterLink
+            to="/tentang"
+            class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-abyss/25 px-6 text-sm font-bold text-abyss transition-all hover:bg-abyss/5 active:scale-95"
+          >
             Kenalan dulu
           </RouterLink>
         </div>
@@ -63,8 +106,10 @@ import HowItWorks from '../components/HowItWorks.vue'
 import TestimonialList from '../components/TestimonialList.vue'
 import FaqAccordion from '../components/FaqAccordion.vue'
 import { sessions } from '../data/store'
+import { sportPhoto, gallerySports } from '../data/photos'
 
 const router = useRouter()
+const gallery = gallerySports
 const featured = computed(() => [...sessions].sort((a, b) => (b.joined / b.quota) - (a.joined / a.quota)).slice(0, 6))
 
 function goSearch(keyword) {

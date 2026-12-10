@@ -5,33 +5,111 @@
 @source "../index.html";
 @source "./**/*.{vue,js}";
 
-html {
-  scroll-behavior: smooth;
+/* ============================================================
+   Design tokens — look "Night Swim" (designprompts.dev)
+   Ground #04211f · Accent #3fe0c5 · Host Grotesk · dark
+   ============================================================ */
+@theme {
+  --font-sans: "Host Grotesk", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Host Grotesk", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+
+  --color-abyss: #04211f;
+  --color-abyss-2: #062925;
+  --color-abyss-3: #0a3530;
+  --color-mint: #3fe0c5;
+  --color-mint-soft: #b9f8ec;
+  --color-ink: #e9f7f3;
+  --color-ink-dim: #9dc3bb;
+  --color-line: #1b4b44;
 }
 
-body {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  background: #F4F6F1;
-  color: #152219;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-abyss);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-abyss);
+  }
 }
 
-::selection {
-  background: #BEF264;
-  color: #152219;
+@layer components {
+  /* Wide 1376px column, generous air */
+  .shell {
+    @apply mx-auto w-full max-w-[1376px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.22em] text-mint;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+
+  /* Buttons: pill shape, mint fill on dark ground */
+  .btn-primary {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-mint px-6 text-sm font-bold text-abyss transition-all duration-300 hover:bg-mint-soft active:scale-95;
+  }
+
+  .btn-dark {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-abyss px-6 text-sm font-bold text-mint transition-all duration-300 hover:bg-abyss-2 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line px-6 text-sm font-bold text-ink transition-all duration-300 hover:border-mint hover:text-mint active:scale-95;
+  }
+
+  .field {
+    @apply h-12 w-full rounded-full border border-line bg-abyss-2 px-5 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink-dim/60 focus:border-mint focus:ring-2 focus:ring-mint/20;
+  }
+
+  .surface {
+    @apply rounded-lg border border-line bg-abyss-2;
+  }
+
+  /* Fallback background behind every photograph */
+  .photo-frame {
+    background:
+      radial-gradient(circle at 30% 20%, #0f4a42 0%, transparent 55%),
+      linear-gradient(135deg, #0a3530 0%, #04211f 65%, #0c3b35 100%);
+  }
 }
 
-.ease-sport {
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+/* Page transition */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 
-.field-lines {
-  background-image:
-    radial-gradient(circle at 85% 15%, rgba(190, 242, 100, .35), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(22, 163, 74, .22), transparent 45%);
-}
-
-.stripe-bg {
-  background-image: repeating-linear-gradient(-55deg, rgba(255, 255, 255, .06) 0 14px, transparent 14px 28px);
+/* Light grain so large dark areas don't look flat */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {
