@@ -2,6 +2,8 @@
 
 Platform buat nemuin orang yang olahraga dan jadwalnya sama. Dibikin sebagai Tugas Besar Desain Web.
 
+**Live:** <https://attamamii.github.io/sportmate/>
+
 ## Cara jalanin
 
 ```bash
