@@ -3,7 +3,15 @@
     <!-- Cover hero -->
     <section class="relative isolate overflow-hidden border-b border-line">
       <div class="photo-frame absolute inset-0 -z-10">
-        <img :src="heroPhoto" alt="Tim SportMate main bareng" class="h-full w-full object-cover opacity-50" />
+        <img
+          :src="heroPhoto"
+          :width="HERO_WIDTH"
+          :height="HERO_HEIGHT"
+          alt="Tim SportMate main bareng"
+          class="h-full w-full object-cover opacity-50"
+          fetchpriority="high"
+          decoding="async"
+        />
         <div class="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/75 to-abyss/30"></div>
       </div>
       <div class="shell flex min-h-[520px] flex-col justify-end pb-14 pt-24 sm:min-h-[560px] sm:pb-20">
@@ -44,7 +52,7 @@
             class="group bg-abyss p-7 transition-colors duration-300 hover:bg-abyss-2 sm:p-8"
           >
             <span class="grid h-12 w-12 place-items-center rounded-lg bg-abyss-3 text-xl text-mint transition-transform duration-300 group-hover:-rotate-6">
-              <i :class="v.icon"></i>
+              <i :class="v.icon" aria-hidden="true"></i>
             </span>
             <h3 class="mt-5 text-lg font-bold">{{ v.title }}</h3>
             <p class="mt-2 text-sm leading-relaxed text-ink-dim">{{ v.text }}</p>
@@ -85,13 +93,13 @@
           <ul class="mt-6 space-y-4 text-sm font-medium">
             <li v-for="m in misi" :key="m" class="flex gap-3">
               <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-abyss text-[10px] text-mint">
-                <i class="fa-solid fa-check"></i>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
               </span>
               {{ m }}
             </li>
           </ul>
           <RouterLink to="/cari-lawan" class="btn-dark mt-8">
-            Ikut main bareng <i class="fa-solid fa-arrow-right text-xs"></i>
+            Ikut main bareng <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
           </RouterLink>
         </div>
       </div>
@@ -100,7 +108,7 @@
 </template>
 
 <script setup>
-import { heroPhoto } from '../data/photos'
+import { heroPhoto, HERO_WIDTH, HERO_HEIGHT } from '../data/photos'
 
 const stats = [
   { value: '2.400+', label: 'member aktif' },

@@ -8,7 +8,7 @@
         </div>
         <div class="flex items-center gap-2 text-sm font-semibold text-ink-dim">
           <span class="flex gap-0.5 text-mint" aria-hidden="true">
-            <i v-for="n in 5" :key="n" class="fa-solid fa-star text-xs"></i>
+            <i v-for="n in 5" :key="n" class="fa-solid fa-star text-xs" aria-hidden="true"></i>
           </span>
           4.9/5 dari 800+ ulasan
         </div>
@@ -20,8 +20,8 @@
           :key="t.name"
           class="flex flex-col rounded-lg border border-line bg-abyss p-6 transition-colors duration-300 hover:border-mint/40"
         >
-          <div class="flex gap-0.5 text-xs text-mint" aria-label="Rating 5 dari 5">
-            <i v-for="n in 5" :key="n" class="fa-solid fa-star"></i>
+          <div class="flex gap-0.5 text-xs text-mint" role="img" aria-label="Rating 5 dari 5">
+            <i v-for="n in 5" :key="n" class="fa-solid fa-star" aria-hidden="true"></i>
           </div>
           <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-ink/85">“{{ t.text }}”</blockquote>
           <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5">

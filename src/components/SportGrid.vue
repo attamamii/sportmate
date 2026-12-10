@@ -10,7 +10,7 @@
           to="/cari-lawan"
           class="hidden items-center gap-2 text-sm font-bold text-mint transition-all hover:gap-3 sm:inline-flex"
         >
-          Lihat semua <i class="fa-solid fa-arrow-right text-xs"></i>
+          Lihat semua <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
         </RouterLink>
       </div>
 
@@ -22,18 +22,18 @@
           class="group flex items-center gap-3 bg-abyss p-5 text-left transition-colors duration-200 hover:bg-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-mint"
         >
           <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-abyss-3 text-mint transition-colors group-hover:bg-abyss group-hover:text-mint">
-            <i :class="s.icon"></i>
+            <i :class="s.icon" aria-hidden="true"></i>
           </span>
           <span class="min-w-0 flex-1">
             <span class="block truncate font-bold transition-colors group-hover:text-abyss">{{ s.name }}</span>
             <span class="block text-xs font-medium text-ink-dim transition-colors group-hover:text-abyss/70">{{ s.count }} sesi aktif</span>
           </span>
-          <i class="fa-solid fa-arrow-right text-xs text-ink-dim/50 transition-all group-hover:translate-x-1 group-hover:text-abyss"></i>
+          <i class="fa-solid fa-arrow-right text-xs text-ink-dim/50 transition-all group-hover:translate-x-1 group-hover:text-abyss" aria-hidden="true"></i>
         </button>
       </div>
 
       <RouterLink to="/cari-lawan" class="btn-ghost mt-4 w-full sm:hidden">
-        Lihat semua sesi <i class="fa-solid fa-arrow-right text-xs"></i>
+        Lihat semua sesi <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
       </RouterLink>
     </div>
   </section>

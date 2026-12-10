@@ -1,7 +1,8 @@
 <template>
   <div class="flex min-h-screen flex-col bg-abyss text-ink">
+    <a href="#main-konten" class="skip-link">Lewati ke konten utama</a>
     <AppHeader />
-    <main class="flex-1">
+    <main id="main-konten" tabindex="-1" class="flex-1 focus:outline-none">
       <router-view v-slot="{ Component }">
         <transition name="page" mode="out-in">
           <component :is="Component" />

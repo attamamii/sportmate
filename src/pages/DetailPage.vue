@@ -2,7 +2,7 @@
   <div class="shell pb-20 pt-10 sm:pt-14">
     <div v-if="session">
       <RouterLink to="/cari-lawan" class="inline-flex items-center gap-2 text-sm font-bold text-mint transition-all hover:gap-3">
-        <i class="fa-solid fa-arrow-left text-xs"></i> Balik ke daftar sesi
+        <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Balik ke daftar sesi
       </RouterLink>
 
       <div class="mt-5 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
@@ -11,27 +11,31 @@
           <div class="photo-frame relative aspect-[16/10] overflow-hidden sm:aspect-[16/9]">
             <img
               :src="photo"
-              :alt="session.title"
+              :alt="'Ilustrasi sesi ' + session.sport"
+              :width="IMAGE_WIDTH"
+              :height="IMAGE_HEIGHT"
               class="h-full w-full object-cover opacity-70"
+              fetchpriority="high"
+              decoding="async"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-abyss-2 via-abyss-2/35 to-transparent"></div>
 
             <div class="absolute inset-x-5 top-5 flex flex-wrap items-center gap-2 sm:inset-x-8">
               <span class="inline-flex h-7 items-center gap-1.5 rounded-full bg-mint px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-abyss">
-                <i :class="session.icon"></i>{{ session.sport }}
+                <i :class="session.icon" aria-hidden="true"></i>{{ session.sport }}
               </span>
               <span class="inline-flex h-7 items-center rounded-full bg-abyss/70 px-3 text-[10px] font-bold text-ink backdrop-blur">
                 {{ session.level }}
               </span>
               <span v-if="sisa <= 3" class="inline-flex h-7 items-center gap-1 rounded-full bg-orange-500 px-3 text-[10px] font-bold text-abyss">
-                <i class="fa-solid fa-fire"></i>Tinggal {{ sisa }} slot!
+                <i class="fa-solid fa-fire" aria-hidden="true"></i>Tinggal {{ sisa }} slot!
               </span>
             </div>
 
             <div class="absolute inset-x-0 bottom-0 p-5 sm:p-8">
               <h1 class="display max-w-2xl text-3xl sm:text-5xl">{{ session.title }}</h1>
               <p class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-ink-dim">
-                <i class="fa-solid fa-user-tie text-mint"></i>Dikoordinir {{ session.coach }}
+                <i class="fa-solid fa-user-tie text-mint" aria-hidden="true"></i>Dikoordinir {{ session.coach }}
               </p>
             </div>
           </div>
@@ -40,7 +44,7 @@
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div v-for="info in infos" :key="info.label" class="rounded-lg border border-line bg-abyss p-4">
                 <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-ink-dim">
-                  <i :class="info.icon" class="mr-1 text-mint"></i>{{ info.label }}
+                  <i :class="info.icon" class="mr-1 text-mint" aria-hidden="true"></i>{{ info.label }}
                 </p>
                 <p class="mt-1.5 text-sm font-bold leading-snug text-ink">{{ info.value }}</p>
               </div>
@@ -53,7 +57,7 @@
             <ul class="mt-3 space-y-2.5">
               <li v-for="n in session.notes" :key="n" class="flex gap-3 text-sm text-ink-dim">
                 <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint/10 text-[10px] text-mint">
-                  <i class="fa-solid fa-check"></i>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
                 </span>
                 {{ n }}
               </li>
@@ -72,13 +76,13 @@
                   class="group flex items-center gap-3 rounded-lg border border-line bg-abyss p-4 transition-all duration-300 hover:border-mint/50"
                 >
                   <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-white" :style="{ background: r.tint }">
-                    <i :class="r.icon"></i>
+                    <i :class="r.icon" aria-hidden="true"></i>
                   </span>
                   <span class="min-w-0">
                     <span class="block truncate text-sm font-bold leading-snug transition-colors group-hover:text-mint">{{ r.title }}</span>
                     <span class="mt-0.5 block text-xs text-ink-dim">{{ r.day }}, {{ r.time }}</span>
                   </span>
-                  <i class="fa-solid fa-arrow-right ml-auto text-[10px] text-ink-dim transition-transform group-hover:translate-x-1 group-hover:text-mint"></i>
+                  <i class="fa-solid fa-arrow-right ml-auto text-[10px] text-ink-dim transition-transform group-hover:translate-x-1 group-hover:text-mint" aria-hidden="true"></i>
                 </RouterLink>
               </div>
             </div>
@@ -92,7 +96,14 @@
             <p class="mt-2 text-5xl font-extrabold tracking-tight text-ink">
               {{ session.joined }}<span class="text-2xl text-ink-dim">/{{ session.quota }}</span>
             </p>
-            <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div
+              class="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"
+              role="progressbar"
+              :aria-label="'Kuota sesi ' + session.title"
+              :aria-valuenow="session.joined"
+              aria-valuemin="0"
+              :aria-valuemax="session.quota"
+            >
               <div class="h-full rounded-full bg-mint transition-all duration-500" :style="{ width: percent + '%' }"></div>
             </div>
 
@@ -103,17 +114,17 @@
             </div>
 
             <button @click="modalOpen = true" class="btn-primary mt-7 w-full">
-              <i class="fa-solid fa-ticket text-xs"></i> Ikut Sesi Ini
+              <i class="fa-solid fa-ticket text-xs" aria-hidden="true"></i> Ikut Sesi Ini
             </button>
             <button
               @click="shareSession"
               class="btn-ghost mt-2 w-full"
             >
-              <i :class="shared ? 'fa-solid fa-check' : 'fa-solid fa-share-nodes'" class="text-xs"></i>
+              <i :class="shared ? 'fa-solid fa-check' : 'fa-solid fa-share-nodes'" class="text-xs" aria-hidden="true"></i>
               {{ shared ? 'Link udah disalin!' : 'Ajakin Temen' }}
             </button>
             <p class="mt-4 text-center text-[11px] text-ink-dim">
-              <i class="fa-solid fa-lock mr-1 text-mint"></i>Batal H-3 jam aman, nggak ada denda.
+              <i class="fa-solid fa-lock mr-1 text-mint" aria-hidden="true"></i>Batal H-3 jam aman, nggak ada denda.
             </p>
           </div>
         </aside>
@@ -124,7 +135,7 @@
 
     <div v-else class="rounded-lg border border-line bg-abyss-2 p-12 text-center">
       <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-abyss-3 text-2xl text-mint">
-        <i class="fa-solid fa-map-location-dot"></i>
+        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
       </span>
       <h1 class="mt-5 text-xl font-extrabold">Waduh, sesinya nggak ketemu</h1>
       <p class="mt-2 text-sm text-ink-dim">Mungkin link-nya salah atau sesinya udah tutup. Balik aja ke daftar, masih banyak yang lain.</p>
@@ -138,7 +149,7 @@ import { ref, computed } from 'vue'
 import JoinModal from '../components/JoinModal.vue'
 import { formatRupiah } from '../data/sessions'
 import { sessions, bumpJoined } from '../data/store'
-import { sportPhoto } from '../data/photos'
+import { sportPhoto, IMAGE_WIDTH, IMAGE_HEIGHT } from '../data/photos'
 
 const props = defineProps({ id: { type: String, required: true } })
 const modalOpen = ref(false)

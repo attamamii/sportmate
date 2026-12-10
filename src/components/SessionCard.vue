@@ -3,21 +3,24 @@
     <div class="photo-frame relative aspect-[16/10] overflow-hidden">
       <img
         :src="photo"
-        :alt="session.title"
+        :alt="'Ilustrasi sesi ' + session.sport + ' di ' + session.location"
+        :width="IMAGE_WIDTH"
+        :height="IMAGE_HEIGHT"
         class="h-full w-full object-cover opacity-75 transition-all duration-500 group-hover:scale-105 group-hover:opacity-95"
         loading="lazy"
+        decoding="async"
       />
       <template v-if="showBadges">
         <div class="absolute inset-0 bg-gradient-to-t from-abyss-2 via-abyss-2/20 to-transparent"></div>
 
         <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-abyss/75 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-mint backdrop-blur">
-          <i :class="session.icon"></i> {{ session.sport }}
+          <i :class="session.icon" aria-hidden="true"></i> {{ session.sport }}
         </span>
         <span
           class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold backdrop-blur"
           :class="sisa <= 3 ? 'bg-orange-500 text-abyss' : 'bg-abyss/75 text-ink'"
         >
-          <i v-if="sisa <= 3" class="fa-solid fa-fire"></i>Sisa {{ sisa }}
+          <i v-if="sisa <= 3" class="fa-solid fa-fire" aria-hidden="true"></i>Sisa {{ sisa }}
         </span>
 
         <p class="absolute bottom-3 left-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-mint">
@@ -30,8 +33,8 @@
       <h3 class="text-lg font-bold leading-snug text-ink transition-colors group-hover:text-mint">{{ session.title }}</h3>
 
       <div class="mt-3 space-y-1.5 text-[13px] font-medium text-ink-dim">
-        <p class="flex items-center gap-2"><i class="fa-solid fa-location-dot w-4 text-center text-mint"></i>{{ session.location }}</p>
-        <p class="flex items-center gap-2"><i class="fa-solid fa-calendar-day w-4 text-center text-mint"></i>{{ session.day }}, {{ session.time }}</p>
+        <p class="flex items-center gap-2"><i class="fa-solid fa-location-dot w-4 text-center text-mint" aria-hidden="true"></i>{{ session.location }}</p>
+        <p class="flex items-center gap-2"><i class="fa-solid fa-calendar-day w-4 text-center text-mint" aria-hidden="true"></i>{{ session.day }}, {{ session.time }}</p>
       </div>
 
       <div class="mt-4">
@@ -39,7 +42,14 @@
           <span>{{ session.joined }}/{{ session.quota }} ikut</span>
           <span>{{ percent }}%</span>
         </div>
-        <div class="h-1.5 overflow-hidden rounded-full bg-white/10">
+        <div
+          class="h-1.5 overflow-hidden rounded-full bg-white/10"
+          role="progressbar"
+          :aria-label="'Kuota sesi ' + session.title"
+          :aria-valuenow="session.joined"
+          aria-valuemin="0"
+          :aria-valuemax="session.quota"
+        >
           <div class="h-full rounded-full bg-mint transition-all duration-500" :style="{ width: percent + '%' }"></div>
         </div>
       </div>
@@ -53,7 +63,7 @@
           :to="'/detail/' + session.id"
           class="inline-flex h-10 items-center gap-2 rounded-full bg-mint px-4 text-xs font-bold text-abyss transition-all duration-300 hover:bg-mint-soft active:scale-95"
         >
-          Lihat <i class="fa-solid fa-arrow-right text-[10px] transition-transform group-hover:translate-x-0.5"></i>
+          Lihat <i class="fa-solid fa-arrow-right text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
         </RouterLink>
       </div>
     </div>
@@ -63,7 +73,7 @@
 <script setup>
 import { computed } from 'vue'
 import { formatRupiah } from '../data/sessions'
-import { sportPhoto } from '../data/photos'
+import { sportPhoto, IMAGE_WIDTH, IMAGE_HEIGHT } from '../data/photos'
 
 const props = defineProps({
   session: { type: Object, required: true },

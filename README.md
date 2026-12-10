@@ -19,6 +19,8 @@ npm run preview # cek hasil build secara lokal
 
 ## Mau dipakai orang lain? Baca [DEPLOY.md](./DEPLOY.md)
 
+Hasil audit aksesibilitas & kesiapan UAS ada di [AUDIT.md](./AUDIT.md).
+
 Isinya langkah lengkap: setup Supabase, Formspree, deploy Netlify, GitHub Pages, sampai checklist sebelum dibagikan.
 
 Tanpa konfigurasi tambahan aplikasi jalan dalam **mode demo** (data contoh, form tidak mengirim ke mana pun). Isi `.env` (contoh di `.env.example`) untuk mengaktifkan database dan notifikasi email.
@@ -36,7 +38,8 @@ Skema database ada di `supabase/schema.sql` (RLS aktif), data contoh di `supabas
 - Vue 3 (Composition API, `<script setup>`)
 - Vue Router (5 halaman + 1 dynamic route, hash mode)
 - Tailwind CSS v4 — dikompilasi saat build via `@tailwindcss/vite`
-- Font Awesome (ikon), Plus Jakarta Sans (font)
+- Font Awesome (ikon), Host Grotesk (font)
+- Foto olahraga lokal berformat WebP di `public/assets/images/` (dioptimalkan, punya width/height eksplisit)
 - Supabase JS (database, optional) + Formspree (notifikasi, optional)
 - Vite (build tool)
 

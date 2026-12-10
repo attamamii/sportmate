@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@config "../tailwind.config.js";
 
 /* Tailwind v4 memindai file sumber secara otomatis, tapi daftar eksplisit ini
    menjamin semua kelas di template ikut ter-generate saat build. */
@@ -6,22 +7,10 @@
 @source "./**/*.{vue,js}";
 
 /* ============================================================
-   Design tokens — look "Night Swim" (designprompts.dev)
+   Design tokens — look "Night Swim"
    Ground #04211f · Accent #3fe0c5 · Host Grotesk · dark
+   Token warna/font ada di tailwind.config.js (@config di atas).
    ============================================================ */
-@theme {
-  --font-sans: "Host Grotesk", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Host Grotesk", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-
-  --color-abyss: #04211f;
-  --color-abyss-2: #062925;
-  --color-abyss-3: #0a3530;
-  --color-mint: #3fe0c5;
-  --color-mint-soft: #b9f8ec;
-  --color-ink: #e9f7f3;
-  --color-ink-dim: #9dc3bb;
-  --color-line: #1b4b44;
-}
 
 @layer base {
   html {
@@ -29,16 +18,22 @@
   }
 
   body {
-    background-color: var(--color-abyss);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
+    background-color: var(--color-abyss, #04211f);
+    color: var(--color-ink, #e9f7f3);
+    font-family: var(--font-sans, "Host Grotesk", ui-sans-serif, system-ui, sans-serif);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--color-mint);
-    color: var(--color-abyss);
+    background: var(--color-mint, #3fe0c5);
+    color: var(--color-abyss, #04211f);
+  }
+
+  /* Indikator fokus yang konsisten untuk pengguna keyboard. */
+  :focus-visible {
+    outline: 2px solid var(--color-mint, #3fe0c5);
+    outline-offset: 2px;
   }
 }
 
@@ -53,7 +48,7 @@
   }
 
   .display {
-    font-family: var(--font-display);
+    font-family: var(--font-display, "Host Grotesk", ui-sans-serif, system-ui, sans-serif);
     font-weight: 800;
     letter-spacing: -0.045em;
     line-height: 0.92;
@@ -73,7 +68,7 @@
   }
 
   .field {
-    @apply h-12 w-full rounded-full border border-line bg-abyss-2 px-5 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink-dim/60 focus:border-mint focus:ring-2 focus:ring-mint/20;
+    @apply h-12 w-full rounded-full border border-line bg-abyss-2 px-5 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink-dim/75 focus:border-mint focus:ring-2 focus:ring-mint/20;
   }
 
   .surface {
@@ -85,6 +80,11 @@
     background:
       radial-gradient(circle at 30% 20%, #0f4a42 0%, transparent 55%),
       linear-gradient(135deg, #0a3530 0%, #04211f 65%, #0c3b35 100%);
+  }
+
+  /* "Lewati ke konten" — hanya tampil saat difokus dengan keyboard. */
+  .skip-link {
+    @apply fixed left-4 z-[100] -translate-y-24 rounded-full bg-mint px-5 py-3 text-sm font-bold text-abyss transition-transform duration-200 focus:translate-y-4;
   }
 }
 
@@ -100,6 +100,50 @@
 .page-leave-to {
   opacity: 0;
   transform: translateY(-6px);
+}
+
+/* Mobile menu (AppHeader) */
+.menu-enter-active,
+.menu-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.menu-enter-from,
+.menu-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* FAQ accordion */
+.faq-enter-active,
+.faq-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.faq-enter-from,
+.faq-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Join modal */
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.25s ease;
+}
+.modal-enter-active > div:last-child,
+.modal-leave-active > div:last-child {
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease;
+}
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+.modal-enter-from > div:last-child {
+  transform: translateY(24px) scale(0.97);
+  opacity: 0;
+}
+.modal-leave-to > div:last-child {
+  transform: translateY(12px) scale(0.98);
+  opacity: 0;
 }
 
 /* Light grain so large dark areas don't look flat */

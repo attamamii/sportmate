@@ -9,7 +9,7 @@
             Empat langkah, nggak pakai ribet. Nggak perlu kenalan dulu sama admin, nggak perlu chat panjang.
           </p>
           <RouterLink to="/cari-lawan" class="btn-ghost mt-6">
-            Mulai cari sesi <i class="fa-solid fa-arrow-right text-xs"></i>
+            Mulai cari sesi <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
           </RouterLink>
         </div>
 
@@ -21,9 +21,9 @@
           >
             <div class="flex items-start justify-between">
               <span class="grid h-10 w-10 place-items-center rounded-lg bg-abyss-3 text-mint transition-transform duration-300 group-hover:-rotate-6">
-                <i :class="s.icon"></i>
+                <i :class="s.icon" aria-hidden="true"></i>
               </span>
-              <span class="text-3xl font-extrabold text-ink-dim/20 transition-colors group-hover:text-mint/40">0{{ i + 1 }}</span>
+              <span aria-hidden="true" class="text-3xl font-extrabold text-ink-dim/45 transition-colors group-hover:text-mint/70">0{{ i + 1 }}</span>
             </div>
             <h3 class="mt-5 font-bold text-ink">{{ s.title }}</h3>
             <p class="mt-2 text-sm leading-relaxed text-ink-dim">{{ s.text }}</p>

@@ -3,19 +3,22 @@
     <div class="photo-frame absolute inset-0 -z-10">
       <img
         :src="heroPhoto"
-        alt="Suasana sesi olahraga bareng SportMate"
+        :width="HERO_WIDTH"
+        :height="HERO_HEIGHT"
+        alt="Pelari bersiap di garis start lintasan atletik"
         class="h-full w-full object-cover opacity-60"
         fetchpriority="high"
+        decoding="async"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/75 to-abyss/25"></div>
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_0%,rgba(63,224,197,0.20),transparent_55%)]"></div>
     </div>
 
-    <div class="shell flex min-h-[620px] flex-col justify-end pb-14 pt-28 sm:min-h-[720px] sm:pb-20">
+    <div class="shell flex min-h-[500px] flex-col justify-end pb-12 pt-24 sm:min-h-[620px] sm:pb-16 sm:pt-28 lg:min-h-[720px] lg:pb-20">
       <div class="max-w-4xl">
         <span class="text-xs font-medium text-ink-dim">Jabodetabek</span>
 
-        <h1 class="display mt-6 text-[3.25rem] sm:text-7xl lg:text-[90px]">
+        <h1 class="display mt-6 text-[2.7rem] sm:text-7xl lg:text-[90px]">
           Mager olahraga<br />sendirian?
           <span class="block text-mint">Cari temannya di sini.</span>
         </h1>
@@ -26,21 +29,22 @@
 
         <form
           @submit.prevent="emit('search', keyword)"
+          role="search"
           class="mt-8 flex w-full max-w-xl flex-col gap-2 rounded-[28px] border border-line bg-abyss/70 p-2 backdrop-blur sm:flex-row sm:rounded-full"
         >
           <label class="sr-only" for="hero-search">Cari olahraga atau lokasi</label>
           <div class="flex flex-1 items-center gap-3 px-4">
-            <i class="fa-solid fa-magnifying-glass text-mint"></i>
+            <i class="fa-solid fa-magnifying-glass text-mint" aria-hidden="true"></i>
             <input
               id="hero-search"
               v-model="keyword"
               type="text"
               placeholder="Coba ketik “futsal tebet” atau “lari pagi”…"
-              class="h-12 w-full bg-transparent text-sm font-medium text-ink outline-none placeholder:text-ink-dim/60"
+              class="h-12 w-full bg-transparent text-sm font-medium text-ink outline-none placeholder:text-ink-dim/75"
             />
           </div>
           <button type="submit" class="btn-primary h-12 shrink-0">
-            Cari Sekarang <i class="fa-solid fa-arrow-right text-xs"></i>
+            Cari Sekarang <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
           </button>
         </form>
 
@@ -57,7 +61,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { heroPhoto } from '../data/photos'
+import { heroPhoto, HERO_WIDTH, HERO_HEIGHT } from '../data/photos'
 
 const emit = defineEmits(['search'])
 const keyword = ref('')

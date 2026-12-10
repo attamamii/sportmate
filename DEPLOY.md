@@ -139,7 +139,7 @@ Workflow `.github/workflows/deploy.yml` sudah disiapkan dan `vite.config.js` mem
 - [ ] Daftar sesi diuji: data masuk ke `session_participants`, kuota bertambah.
 - [ ] Coba daftar saat kuota penuh → muncul pesan "Slot sesi ini sudah penuh".
 - [ ] Buka di HP (Chrome/Safari) — menu mobile, modal, dan form nyaman dipakai.
-- [ ] Cek `og:image` di `index.html`: ganti `og-image.svg` dengan URL absolut (`https://domain-kamu/og-image.svg`) supaya preview WhatsApp/Twitter tampil.
+- [ ] Cek `og:image` di `index.html`: saat ini sudah menunjuk ke `https://attamamii.github.io/sportmate/og-image.png` (1200×630). Kalau pindah domain, ganti URL absolutnya.
 - [ ] Ganti teks "Tugas Besar Desain Web" di footer kalau tidak ingin disebut tugas.
 - [ ] Jangan pernah commit `.env` — sudah masuk `.gitignore`.
 

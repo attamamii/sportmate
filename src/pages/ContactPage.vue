@@ -17,22 +17,22 @@
           class="group flex items-center gap-4 rounded-lg border border-line bg-abyss-2 p-5 transition-all duration-300 hover:border-mint/50 active:scale-[0.99]"
         >
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-lg text-lg text-abyss" :style="{ background: c.color }">
-            <i :class="c.icon"></i>
+            <i :class="c.icon" aria-hidden="true"></i>
           </span>
           <span class="min-w-0">
             <span class="block text-sm font-bold">{{ c.title }}</span>
             <span class="block truncate text-[13px] text-ink-dim">{{ c.value }}</span>
           </span>
-          <i class="fa-solid fa-arrow-up-right ml-auto text-ink-dim transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-mint"></i>
+          <i class="fa-solid fa-arrow-up-right ml-auto text-ink-dim transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-mint" aria-hidden="true"></i>
         </a>
 
         <div class="rounded-lg border border-line bg-abyss-2 p-6">
-          <p class="text-sm font-bold"><i class="fa-solid fa-clock mr-2 text-mint"></i>Jam respon admin</p>
+          <p class="text-sm font-bold"><i class="fa-solid fa-clock mr-2 text-mint" aria-hidden="true"></i>Jam respon admin</p>
           <p class="mt-2 text-[13px] leading-relaxed text-ink-dim">Senin–Sabtu, 09.00–21.00. Minggu slow respon karena ikut gowes.</p>
         </div>
 
         <div class="rounded-lg border border-mint/25 bg-mint/5 p-6">
-          <p class="text-sm font-bold text-mint"><i class="fa-solid fa-lightbulb mr-2"></i>Mau bikin sesi sendiri?</p>
+          <p class="text-sm font-bold text-mint"><i class="fa-solid fa-lightbulb mr-2" aria-hidden="true"></i>Mau bikin sesi sendiri?</p>
           <p class="mt-2 text-[13px] leading-relaxed text-ink-dim">Tulis olahraga, lokasi, dan jadwalnya. Tim kami bantuin nyiapin halamannya dalam 1–2 hari.</p>
         </div>
       </div>
@@ -48,17 +48,23 @@
                 <label for="ct-name" class="text-sm font-semibold">Nama</label>
                 <input
                   id="ct-name" v-model.trim="form.name" type="text" placeholder="Nama kamu"
-                  class="mt-1.5 h-12 w-full rounded-lg border border-line bg-abyss px-4 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink-dim/50 focus:border-mint focus:ring-2 focus:ring-mint/20"
+                  autocomplete="name"
+                  :aria-invalid="Boolean(errors.name)"
+                  :aria-describedby="errors.name ? 'ct-name-error' : undefined"
+                  class="mt-1.5 h-12 w-full rounded-lg border border-line bg-abyss px-4 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink-dim/75 focus:border-mint focus:ring-2 focus:ring-mint/20"
                 />
-                <p v-if="errors.name" class="mt-1.5 text-xs font-semibold text-orange-300">{{ errors.name }}</p>
+                <p v-if="errors.name" id="ct-name-error" class="mt-1.5 text-xs font-semibold text-orange-300">{{ errors.name }}</p>
               </div>
               <div>
                 <label for="ct-email" class="text-sm font-semibold">Email</label>
                 <input
                   id="ct-email" v-model.trim="form.email" type="email" placeholder="nama@email.com"
-                  class="mt-1.5 h-12 w-full rounded-lg border border-line bg-abyss px-4 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink-dim/50 focus:border-mint focus:ring-2 focus:ring-mint/20"
+                  autocomplete="email"
+                  :aria-invalid="Boolean(errors.email)"
+                  :aria-describedby="errors.email ? 'ct-email-error' : undefined"
+                  class="mt-1.5 h-12 w-full rounded-lg border border-line bg-abyss px-4 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink-dim/75 focus:border-mint focus:ring-2 focus:ring-mint/20"
                 />
-                <p v-if="errors.email" class="mt-1.5 text-xs font-semibold text-orange-300">{{ errors.email }}</p>
+                <p v-if="errors.email" id="ct-email-error" class="mt-1.5 text-xs font-semibold text-orange-300">{{ errors.email }}</p>
               </div>
             </div>
 
@@ -66,6 +72,8 @@
               <label for="ct-topic" class="text-sm font-semibold">Keperluan</label>
               <select
                 id="ct-topic" v-model="form.topic"
+                :aria-invalid="Boolean(errors.topic)"
+                :aria-describedby="errors.topic ? 'ct-topic-error' : undefined"
                 class="mt-1.5 h-12 w-full rounded-lg border border-line bg-abyss px-4 text-sm font-medium text-ink outline-none transition-colors focus:border-mint [&>option]:bg-abyss-2"
               >
                 <option value="">— pilih salah satu —</option>
@@ -75,41 +83,43 @@
                 <option>Kerja sama / sewa lapangan</option>
                 <option>Lainnya</option>
               </select>
-              <p v-if="errors.topic" class="mt-1.5 text-xs font-semibold text-orange-300">{{ errors.topic }}</p>
+              <p v-if="errors.topic" id="ct-topic-error" class="mt-1.5 text-xs font-semibold text-orange-300">{{ errors.topic }}</p>
             </div>
 
             <div>
               <label for="ct-msg" class="text-sm font-semibold">Pesan</label>
               <textarea
                 id="ct-msg" v-model.trim="form.message" rows="5" placeholder="Ceritain aja selengkapnya, misal: mau bikin sesi basket di Bandung tiap Jumat sore…"
-                class="mt-1.5 min-h-32 w-full resize-y rounded-lg border border-line bg-abyss px-4 py-3 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink-dim/50 focus:border-mint focus:ring-2 focus:ring-mint/20"
+                :aria-invalid="Boolean(errors.message)"
+                :aria-describedby="errors.message ? 'ct-msg-error' : undefined"
+                class="mt-1.5 min-h-32 w-full resize-y rounded-lg border border-line bg-abyss px-4 py-3 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink-dim/75 focus:border-mint focus:ring-2 focus:ring-mint/20"
               ></textarea>
-              <p v-if="errors.message" class="mt-1.5 text-xs font-semibold text-orange-300">{{ errors.message }}</p>
+              <p v-if="errors.message" id="ct-msg-error" class="mt-1.5 text-xs font-semibold text-orange-300">{{ errors.message }}</p>
             </div>
 
-            <p v-if="submitError" class="text-xs font-semibold text-orange-300"><i class="fa-solid fa-triangle-exclamation mr-1"></i>{{ submitError }}</p>
+            <p v-if="submitError" role="alert" class="text-xs font-semibold text-orange-300"><i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i>{{ submitError }}</p>
 
             <button
               type="submit"
               :disabled="sending"
               class="btn-primary w-full disabled:cursor-wait disabled:opacity-60 disabled:active:scale-100"
             >
-              <template v-if="sending"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Mengirim…</template>
-              <template v-else><i class="fa-solid fa-paper-plane mr-2"></i>Kirim Pesan</template>
+              <template v-if="sending"><i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Mengirim…</template>
+              <template v-else><i class="fa-solid fa-paper-plane mr-2" aria-hidden="true"></i>Kirim Pesan</template>
             </button>
           </form>
         </div>
 
         <div v-else class="py-10 text-center">
           <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-mint text-2xl text-abyss">
-            <i class="fa-solid fa-check"></i>
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
           </span>
           <h2 class="mt-5 text-xl font-extrabold">Pesan kekirim, {{ firstName }}!</h2>
           <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-dim">
             Makasih udah nulis soal “{{ form.topic }}”. Ditunggu aja, admin bales via email ke <strong class="text-ink">{{ form.email }}</strong> paling lambat besok sore.
           </p>
           <p v-if="demoMode" class="mt-3 rounded-lg border border-orange-400/30 bg-orange-400/10 px-3 py-2 text-[11px] font-semibold text-orange-200">
-            <i class="fa-solid fa-circle-info mr-1"></i>Mode demo: pesan belum terkirim ke mana pun. Isi VITE_SUPABASE_* atau VITE_FORMSPREE_CONTACT_ID di .env untuk mengaktifkan.
+            <i class="fa-solid fa-circle-info mr-1" aria-hidden="true"></i>Mode demo: pesan belum terkirim ke mana pun. Isi VITE_SUPABASE_* atau VITE_FORMSPREE_CONTACT_ID di .env untuk mengaktifkan.
           </p>
           <button @click="again" class="btn-ghost mt-6">Kirim pesan lain</button>
         </div>

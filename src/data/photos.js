@@ -1,27 +1,37 @@
-// Foto olahraga (Unsplash) untuk look "Night Swim": fotografi full-bleed.
-// Semua gambar punya gradient fallback di wrapper, jadi tetap aman kalau gagal load.
-const BASE = 'https://images.unsplash.com/'
-const PARAMS = 'auto=format&fit=crop&q=80'
+// Foto olahraga lokal (WebP, sudah diunduh dari Unsplash & dikompres).
+// Semua file ada di public/assets/images, jadi tidak bergantung CDN pihak ketiga.
+// Wrapper tetap memakai gradient fallback (lihat .photo-frame) kalau gambar gagal load.
+const BASE = import.meta.env.BASE_URL || '/'
+
+// Ukuran intrinsik dipakai untuk atribut width/height supaya layout tidak bergeser (CLS).
+export const IMAGE_WIDTH = 900
+export const IMAGE_HEIGHT = 600
+export const HERO_WIDTH = 1920
+export const HERO_HEIGHT = 1080
 
 const photos = {
-  Futsal: 'photo-1574629810360-7efbbe195018',
-  Badminton: 'photo-1626224583764-f87db24ac4ea',
-  Lari: 'photo-1552674605-db6ffd4facb5',
-  Basket: 'photo-1546519638-68e109498ffc',
-  Voli: 'photo-1612872087720-bb876e2e67d1',
-  Sepeda: 'photo-1541625602330-2277a4c46182',
-  Renang: 'photo-1530549387789-4c1017266635',
-  'Tenis Meja': 'photo-1534158914592-062992fbe900',
-  Yoga: 'photo-1544367567-0f2fcb009e0b'
+  Futsal: 'futsal.webp',
+  Badminton: 'badminton.webp',
+  Lari: 'lari.webp',
+  Basket: 'basket.webp',
+  Voli: 'voli.webp',
+  Sepeda: 'sepeda.webp',
+  Renang: 'renang.webp',
+  'Tenis Meja': 'tenis-meja.webp',
+  Yoga: 'yoga.webp'
 }
 
-const FALLBACK = 'photo-1461896836934-ffe607ba8211'
+const FALLBACK = 'olahraga.webp'
 
-export const heroPhoto = `${BASE}${FALLBACK}?${PARAMS}&w=2000`
+function asset(file) {
+  return `${BASE}assets/images/${file}`
+}
 
-export function sportPhoto(sport, width = 1000) {
-  const id = photos[sport] || FALLBACK
-  return `${BASE}${id}?${PARAMS}&w=${width}`
+export const heroPhoto = asset('hero-olahraga.webp')
+
+// Parameter width dipertahankan agar pemanggil lama tidak perlu diubah.
+export function sportPhoto(sport, _width = IMAGE_WIDTH) {
+  return asset(photos[sport] || FALLBACK)
 }
 
 // Empat foto untuk galeri "arena" di beranda.
